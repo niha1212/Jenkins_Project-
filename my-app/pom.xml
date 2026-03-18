@@ -4,10 +4,10 @@ xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
 http://maven.apache.org/maven-v4_0_0.xsd">
 <modelVersion>4.0.0</modelVersion>
 <groupId>com.example</groupId>
-<artifactId>first-app</artifactId>
+<artifactId>first_app</artifactId>
 <packaging>jar</packaging>
 <version>1.0-SNAPSHOT</version>
-<name>first-app</name>
+<name>first_app</name>
 <url>http://maven.apache.org</url>
 <dependencies>
 <dependency>
@@ -16,31 +16,37 @@ http://maven.apache.org/maven-v4_0_0.xsd">
 <version>3.8.1</version>
 <scope>test</scope>
 </dependency>
+<dependency>
+<groupId>com.google.code.gson</groupId>
+<artifactId>gson</artifactId>
+<version>2.8.8</version>
+</dependency>
 </dependencies>
+<properties>
+<maven.compiler.source>1.8</maven.compiler.source>
+using Java 17 -->
+<maven.compiler.target>1.8</maven.compiler.target>
+</properties>
 <build>
 <plugins>
+<!-- Maven Compiler Plugin -->
+<plugin>
+<groupId>org.apache.maven.plugins</groupId>
+<artifactId>maven-compiler-plugin</artifactId>
+<version>3.8.1</version>
+<configuration>
+<source>1.8</source>
+<!-- Change to 17 if<target>1.8</target>
+</configuration>
+</plugin>
+<!-- Exec Maven Plugin (Only Keep This One) -->
 <plugin>
 <groupId>org.codehaus.mojo</groupId>
 <artifactId>exec-maven-plugin</artifactId>
 <version>3.5.0</version>
-<executions>
-<execution>
-<goals>
-<goal>java</goal>
-</goals>
 <configuration>
-<mainClass>com.example.App</mainClass>
-</configuration>
-</execution>
-</executions>
-</plugin>
-<!-- maven-compiler-plugin configuration for Java 8 -->
-<plugin>
-<groupId>org.apache.maven.plugins</groupId>
-<artifactId>maven-compiler-plugin</artifactId>
-<version>3.8.1</version> <!-- You can use a newer version if needed--><configuration>
-<source>1.8</source> <!-- Java 8 source code compatibility -->
-<target>1.8</target> <!-- Java 8 target compatibility -->
+<mainClass>com.example.App</mainClass> <!-- Ensure this matches
+your package and class -->
 </configuration>
 </plugin>
 </plugins>
